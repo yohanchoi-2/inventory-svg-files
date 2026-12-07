@@ -202,6 +202,8 @@
                 <div class="tab" data-sheet="2F(보충)">2F(보충)</div>
                 <div class="tab" data-sheet="메자닌(보충)">메자닌(보충)</div>
                 <div class="tab" data-sheet="1F(보충)">1F(보충)</div>
+                <div class="tab" data-sheet="5F(피킹)">5F(피킹)</div>
+                <div class="tab" data-sheet="5F(보충)">5F(보충)</div>
             </div>
         </div>
         <div id="logoutButton">
@@ -282,6 +284,10 @@
                     return { x: 30, y: 30 }; // 오른쪽으로 10px, 아래로 30px
                 case "1F(보충)":
                     return { x: 100, y: 100 }; // 왼쪽으로 20px, 위로 20px
+                 case "5F(피킹)":
+                    return { x: 0, y: 0 }; // 기본 위치
+                case "5F(보충)":
+                    return { x: 0, y: 0 }; // 기본 위치
                 default:
                     return { x: 0, y: 0 }; // 기본값
             }

@@ -243,10 +243,10 @@
         let searchResults = [];
         let resultCount = 0;
         
-        function getInitialScale(sheet) {
+function getInitialScale(sheet) {
             switch(sheet) {
                 case "Summary":
-                    return 1.0; // Summary는 SVG를 사용하지 않으므로 의미 없음
+                    return 1.0;
                 case "2F(피킹)":
                     return 0.8;
                 case "2F(보충)":
@@ -258,41 +258,40 @@
                 case "1F(피킹)":
                     return 0.45;
                 case "1F(보충)":
-                    return 0.45;     
-                case "5F(피킹)":
                     return 0.45;
+                case "5F(피킹)":
+                    return 0.37;
                 case "5F(보충)":
-                    return 0.45;      
+                    return 0.37;
                 default:
-                    return 0.5; // 기본값
+                    return 0.5;
             }
         }
 
         function getInitialPosition(sheet) {
             switch(sheet) {
                 case "Summary":
-                    return { x: 0, y: 0 }; // Summary는 SVG를 사용하지 않으므로 의미 없음
+                    return { x: 0, y: 0 };
                 case "2F(피킹)":
-                    return { x: 0, y: 0 }; // 기본 위치
+                    return { x: 0, y: 0 };
                 case "2F(보충)":
-                    return { x: 0, y: 0 }; // 기본 위치
+                    return { x: 0, y: 0 };
                 case "메자닌(피킹)":
-                    return { x: 0, y: 0 }; // 기본 위치
+                    return { x: 0, y: 0 };
                 case "메자닌(보충)":
-                    return { x: 0, y: 0 }; // 기본 위치
+                    return { x: 0, y: 0 };
                 case "1F(피킹)":
-                    return { x: 30, y: 30 }; // 오른쪽으로 10px, 아래로 30px
+                    return { x: 30, y: 30 };
                 case "1F(보충)":
-                    return { x: 100, y: 100 }; // 왼쪽으로 20px, 위로 20px
+                    return { x: 100, y: 100 };
                 case "5F(피킹)":
-                    return { x: 0, y: 0 }; // 기본 위치
+                    return { x: 340, y: -173 };
                 case "5F(보충)":
-                    return { x: 0, y: 0 }; // 기본 위치
+                    return { x: 340, y: -173 };
                 default:
-                    return { x: 0, y: 0 }; // 기본값
+                    return { x: 0, y: 0 };
             }
         }
-
         function setupEventListeners() {
             const svgContainer = document.getElementById('svgContainer');
             const svg = document.querySelector('svg');

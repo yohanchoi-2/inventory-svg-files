@@ -2393,7 +2393,7 @@
         }
 
 // SVG에 경계 추가 함수
-function addBoundaryToSVG(svg, boundary, zoneName) {
+        function addBoundaryToSVG(svg, boundary, zoneName) {
             // AC 존에 대해서는 구분선을 표시하지 않음
             if (zoneName === "AC") {
                 return; // 함수 실행 중단
@@ -2415,8 +2415,8 @@ function addBoundaryToSVG(svg, boundary, zoneName) {
 
             // 존 레이블 추가
             const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
-            if (currentSheet === '1F(피킹)' && ['C', 'D', 'E', 'F'].includes(zoneName)) {
-                // 1F(피킹)의 C, D, E, F만 빨간 테두리 오른쪽 바깥(세로 중앙)에 배치
+            if (['1F(피킹)', '1F(보충)'].includes(currentSheet) && ['C', 'D', 'E', 'F', 'G1'].includes(zoneName)) {
+                // 1F(피킹)과 1F(보충)의 C, D, E, F, G1만 빨간 테두리 오른쪽 바깥(세로 중앙)에 배치
                 text.setAttribute("x", boundary.x + boundary.width + 6);
                 text.setAttribute("y", boundary.y + boundary.height / 2 + 5);
                 text.setAttribute("text-anchor", "start");

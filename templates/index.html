@@ -2443,7 +2443,7 @@
             background.setAttribute("fill-opacity", "0.7");
             svg.insertBefore(background, text);
         }
-        // SVG 로드 후 존 경계 추가
+       // SVG 로드 후 존 경계 추가
         function loadSVGWithZones(sheet) {
             fetch(`/get_svg/${sheet}`)
                 .then(response => response.text())
@@ -2455,12 +2455,15 @@
                     svgContainer.innerHTML = '';
                     svgContainer.style.paddingLeft = '250px';
 
-                    // SVG 요소에 초기 스케일 적용
+                    // SVG 요소에 초기 스케일 및 위치 적용
                     currentScale = getInitialScale(sheet);
-                    svgElement.style.transform = `scale(${currentScale})`;
-                    svgElement.style.transformOrigin = '0 0';
+                    const position = getInitialPosition(sheet);
+                    currentPositionX = position.x;
+                    currentPositionY = position.y;
 
                     svgContainer.appendChild(svgElement);
+                    updateTransform();
+
                     addZoneBoundaries();
                     setupEventListeners();
                     loadInventoryData().then(() => {
